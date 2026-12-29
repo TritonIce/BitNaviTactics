@@ -1,0 +1,157 @@
+/* Reset at iwas scroll para full app experience */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+    font-family: sans-serif;
+    user-select: none; /* Iwas highlight sa mobile */
+}
+
+/* Flex layout para nasa gitna ang screen, buttons sa gilid */
+#gba-console {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+
+/* 📍 POSITIONING EDIT GUIDE: Kung gusto mong palakihin o paliitin ang display ng canvas sa screen */
+#gameCanvas {
+    background-color: #000;
+    /* Pilitin na maging crisp ang pixel art (walang blur!) */
+    image-rendering: pixelated; 
+    border: 4px solid #555;
+    border-radius: 8px;
+    box-shadow: 0px 0px 15px rgba(0,0,0,0.8);
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.dpad-mid {
+    display: flex;
+    gap: 30px; /* Space sa gitna ng Left at Right pad */
+}
+
+/* Simpleng style lang sa buttons natin para makita agad */
+.btn {
+    padding: 15px;
+    background-color: #444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn:active {
+    background-color: #777; /* Feedback pag pinindot */
+}
+
+.hex-pad {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+}
+.pad-row {
+    display: flex;
+    gap: 5px;
+}
+/* Paliitin natin nang konti yung buttons para magkasya yung 6 */
+.hex-pad .btn {
+    width: 45px;
+    height: 45px;
+    padding: 10px;
+    font-size: 10px;
+}
+
+/* ---------------------------------------------------------
+   🔐 AUTH OVERLAY (GBA/PSP SYSTEM STYLE)
+   --------------------------------------------------------- */
+#auth-overlay {
+    position: absolute; /* Lapat na lapat sa screen-container */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 10, 20, 0.95); /* Deep dark blue-black */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999; /* Siguradong nasa ibabaw ng canvas */
+}
+
+#auth-overlay.hidden {
+    display: none;
+}
+
+.auth-box {
+    width: 280px;
+    padding: 20px;
+    background: #000;
+    border: 2px solid #00ff00; /* Retro neon green */
+    color: #00ff00;
+    font-family: 'Courier New', Courier, monospace; /* Terminal font */
+    text-align: center;
+    box-shadow: 0 0 10px #00ff00;
+}
+
+.auth-box h2 {
+    margin-top: 0;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.auth-box input {
+    display: block;
+    width: 90%;
+    margin: 10px auto;
+    background: #050505;
+    color: #00ff00;
+    border: 1px solid #005500;
+    padding: 8px;
+    font-family: inherit;
+    outline: none;
+}
+
+.auth-box input:focus {
+    border-color: #00ff00;
+}
+
+.auth-buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.auth-buttons button {
+    background: #00ff00;
+    color: #000;
+    border: none;
+    padding: 5px 10px;
+    margin: 0 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: inherit;
+}
+
+.auth-buttons button:hover {
+    background: #fff;
+}
+
+#auth-status {
+    font-size: 12px;
+    margin-top: 10px;
+    height: 15px;
+}
