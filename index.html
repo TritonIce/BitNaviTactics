@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>GBA Strategy: Project Off-Grid</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="gba-console">
+        <div class="controls left-controls">
+            <button id="btn-up" class="btn dpad">UP</button>
+            <div class="dpad-mid">
+                <button id="btn-left" class="btn dpad">L</button>
+                <button id="btn-right" class="btn dpad">R</button>
+            </div>
+            <button id="btn-down" class="btn dpad">DOWN</button>
+        </div>
+
+        <div id="screen-container" style="position: relative;">
+            <canvas id="gameCanvas" width="480" height="352"></canvas>
+        </div>
+
+        <div class="controls right-controls">
+            <button id="btn-b" class="btn action">B</button>
+            <button id="btn-a" class="btn action">A</button>
+        </div>
+    </div>
+
+    <div id="auth-overlay" class="hidden">
+        <div class="auth-box">
+            <h2 id="auth-title">BIT NAVI ACCOUNT</h2>
+            <input type="email" id="auth-email" placeholder="Email">
+            <input type="password" id="auth-password" placeholder="Password">
+            
+            <div class="auth-buttons">
+                <button id="btn-auth-login">LOGIN</button>
+                <button id="btn-auth-register">REGISTER</button>
+                <button id="btn-auth-back">BACK</button>
+            </div>
+            <p id="auth-status"></p>
+        </div>
+    </div>
+
+<!-- DATA & TEMPLATES (Base Cards) -->
+    <script src="js/weapon.js?v=12"></script>
+    <script src="js/tools.js?v=12"></script>
+    <script src="js/structure.js?v=12"></script>
+    <script src="js/ability.js?v=12"></script>
+    <script src="js/unit_data.js?v=12"></script>
+    
+    <!-- GRID & WORLD GEN (Board Setup) -->
+    <script src="js/grid_map.js?v=12"></script>
+    <script src="js/worldGenerator.js?v=12"></script>
+    
+    <!-- MOVEMENT & COMBAT ENGINE (Game Mechanics) -->
+    <script src="js/AStarPath.js?v=12"></script>
+    <script src="js/movement.js?v=12"></script>
+    <script src="js/combat_calc.js?v=12"></script>
+    
+    <!-- AI MODULES & TURN CONTROL (Player/Enemy Logic) -->
+    <script src="js/turn_control.js?v=12"></script>
+    <script src="js/ai_combat_score.js?v=12"></script>
+    <script src="js/ai_commander.js?v=12"></script> <!-- 🚨 ISININGIT NATIN DITO! -->
+    <script src="js/ai_logic.js?v=12"></script>
+    <script type="module" src="js/firebase_init.js?v=12"></script>
+    
+    <!-- GRAPHICS & UI (Visuals & Input) -->
+    <script src="js/screen.js?v=12"></script>
+    <script src="js/drawing.js?v=12"></script>
+    <script src="js/control.js?v=12"></script> 
+</body>
+</html>
